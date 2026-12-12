@@ -40,7 +40,7 @@ export class GameEngine {
     blocks: 0,
     hitsDealt: 0,
     hitsTaken: 0,
-    mikiriCount: 0,
+    stompCount: 0,
     deathblows: 0,
     maxDeflectStreak: 0,
     currentDeflectStreak: 0,
@@ -117,7 +117,7 @@ export class GameEngine {
       blocks: 0,
       hitsDealt: 0,
       hitsTaken: 0,
-      mikiriCount: 0,
+      stompCount: 0,
       deathblows: 0,
       maxDeflectStreak: 0,
       currentDeflectStreak: 0,
@@ -171,32 +171,32 @@ export class GameEngine {
     this.player.dash(dir);
   }
 
-  public handleMikiri() {
+  public handleStomp() {
     if (!this.isRunning || this.isPaused || this.isProcessingDeathblow) return;
 
     const dist = Math.abs(this.player.x - this.boss.x);
-    // Mikiri Counter check: Boss must be in perilous thrust state
+    // Stomp Counter check: Boss must be in perilous thrust state
     if (this.boss.state === 'thrust' && dist < 175) {
-      // Successful Mikiri Stomp!
-      this.stats.mikiriCount++;
+      // Successful Stomp Stomp!
+      this.stats.stompCount++;
       this.stats.currentDeflectStreak++;
       if (this.stats.currentDeflectStreak > this.stats.maxDeflectStreak) {
         this.stats.maxDeflectStreak = this.stats.currentDeflectStreak;
       }
       this.callbacks.onStreakUpdate(this.stats.currentDeflectStreak);
 
-      this.player.state = 'mikiri';
+      this.player.state = 'stomp';
       this.player.stateTimer = 24;
       this.boss.state = 'stunned';
       this.boss.stateTimer = 110;
       this.boss.posture = Math.min(this.boss.maxPosture, this.boss.posture + 48);
 
-      sound.playMikiri();
+      sound.playStomp();
       this.screenShake = 16;
       this.addSpark(this.boss.x, this.boss.y - 12, 45, '#ff4500');
       this.addSpark(this.boss.x, this.boss.y - 12, 25, '#ffe680');
 
-      this.addFloatingText(this.boss.x, this.boss.y - 80, '識破 MIKIRI!', '#ff4500', 22);
+      this.addFloatingText(this.boss.x, this.boss.y - 80, '踏刃 STOMP!', '#ff4500', 22);
 
       this.callbacks.onPerilousChange(false);
       this.isPerilousThrust = false;
@@ -427,7 +427,7 @@ export class GameEngine {
     this.addBlood(this.boss.x, this.boss.y - 40, 75);
     this.addSpark(this.boss.x, this.boss.y - 40, 40, '#ff1a00');
 
-    this.callbacks.onCinematic('deathblow', '忍 殺');
+    this.callbacks.onCinematic('deathblow', '斬 殺');
 
     setTimeout(() => {
       this.callbacks.onCinematic(null, '');
@@ -454,10 +454,10 @@ export class GameEngine {
 
     if (won) {
       sound.playDeathblow();
-      this.callbacks.onCinematic('tears', '拜 淚');
+      this.callbacks.onCinematic('tears', '勝 利');
     } else {
       sound.playDeath();
-      this.callbacks.onCinematic('death', '死');
+      this.callbacks.onCinematic('death', '敗');
     }
 
     setTimeout(() => {

@@ -19,18 +19,18 @@ export const VictoryDefeatModal: React.FC<VictoryDefeatModalProps> = ({
 }) => {
   // Calculate combat rating
   const getRating = (): { rank: string; title: string; color: string } => {
-    if (!won) return { rank: 'D', title: '落命敗卒', color: 'text-stone-400' };
-    const score = stats.deflects * 25 + stats.mikiriCount * 50 + stats.maxDeflectStreak * 30 - stats.hitsTaken * 20;
+    if (!won) return { rank: 'D', title: '敗北之卒', color: 'text-stone-400' };
+    const score = stats.deflects * 25 + stats.stompCount * 50 + stats.maxDeflectStreak * 30 - stats.hitsTaken * 20;
     if (score >= 450 || (stats.hitsTaken <= 1 && stats.deflects >= 10)) {
-      return { rank: 'S', title: '葦名之神・劍聖', color: 'text-[#ffd700]' };
+      return { rank: 'S', title: '霜嶺之巔・劍聖', color: 'text-[#ffd700]' };
     }
     if (score >= 280) {
-      return { rank: 'A', title: '影忍宗師', color: 'text-[#ff9800]' };
+      return { rank: 'A', title: '月影劍豪', color: 'text-[#ff9800]' };
     }
     if (score >= 150) {
       return { rank: 'B', title: '絕技浪人', color: 'text-[#e0e0e0]' };
     }
-    return { rank: 'C', title: '葦名精銳', color: 'text-[#b0bec5]' };
+    return { rank: 'C', title: '霜嶺精銳', color: 'text-[#b0bec5]' };
   };
 
   const rating = getRating();
@@ -46,10 +46,10 @@ export const VictoryDefeatModal: React.FC<VictoryDefeatModalProps> = ({
               : 'text-[#821c1c] drop-shadow-[0_0_20px_#470a0a]'
           }`}
         >
-          {won ? '不死斬 斷絕' : '落 命'}
+          {won ? '一刀 決勝' : '敗 北'}
         </h1>
         <p className="text-sm tracking-widest text-[#a89582] mb-6">
-          {won ? '—— 敵將首級已取，葦名月下之誓 ——' : '—— 勝敗乃兵家常事，忍殺之志未熄 ——'}
+          {won ? '—— 敵將首級已取，霜嶺月下之誓 ——' : '—— 勝敗乃兵家常事，劍心未熄 ——'}
         </p>
 
         {/* Rating Badge */}
@@ -78,8 +78,8 @@ export const VictoryDefeatModal: React.FC<VictoryDefeatModalProps> = ({
           <div className="bg-[#1b1210] border border-[#3d291e] rounded p-2.5 flex items-center gap-2.5">
             <Flame className="w-5 h-5 text-[#ff4d2d]" />
             <div>
-              <div className="text-[11px] text-[#9c8974]">識破突刺 (Mikiri)</div>
-              <div className="text-base font-bold text-[#ebd9c5]">{stats.mikiriCount} 次</div>
+              <div className="text-[11px] text-[#9c8974]">踏刃反制 (Stomp)</div>
+              <div className="text-base font-bold text-[#ebd9c5]">{stats.stompCount} 次</div>
             </div>
           </div>
 

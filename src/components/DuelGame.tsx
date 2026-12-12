@@ -7,7 +7,7 @@ import { BattleStats, GameMode } from '../types/game';
 import { Volume2, VolumeX, HelpCircle, Swords, RotateCcw, Shield, Sparkles } from 'lucide-react';
 import { sound } from '../audio/soundEngine';
 
-export const SekiroGame: React.FC = () => {
+export const DuelGame: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
 
@@ -21,8 +21,8 @@ export const SekiroGame: React.FC = () => {
   const [bossPosturePercent, setBossPosturePercent] = useState<number>(0);
   const [bossLives, setBossLives] = useState<number>(2);
   const [bossMaxLives, setBossMaxLives] = useState<number>(2);
-  const [bossName, setBossName] = useState<string>('葦名之影・無名劍聖');
-  const [bossTitle, setBossTitle] = useState<string>('ASHINA SHADOW');
+  const [bossName, setBossName] = useState<string>('霜嶺之影・無名劍客');
+  const [bossTitle, setBossTitle] = useState<string>('FROSTRIDGE SHADOW');
 
   const [playerHpPercent, setPlayerHpPercent] = useState<number>(100);
   const [playerPosturePercent, setPlayerPosturePercent] = useState<number>(0);
@@ -51,7 +51,7 @@ export const SekiroGame: React.FC = () => {
       blocks: 0,
       hitsDealt: 0,
       hitsTaken: 0,
-      mikiriCount: 0,
+      stompCount: 0,
       deathblows: 0,
       maxDeflectStreak: 0,
       currentDeflectStreak: 0,
@@ -110,14 +110,14 @@ export const SekiroGame: React.FC = () => {
     setGameResult((prev) => ({ ...prev, showModal: false }));
 
     if (selectedMode === 'practice') {
-      setBossName('不死半兵衛');
+      setBossName('不倒翁浪人');
       setBossTitle('HANBEI THE UNDYING');
     } else if (selectedMode === 'charmless') {
-      setBossName('葦名劍聖・修羅之境');
-      setBossTitle('ASHINA SWORD SAINT - CHARMLESS');
+      setBossName('霜嶺劍聖・覺醒之境');
+      setBossTitle('FROSTRIDGE SWORD SAINT - AWAKENED');
     } else {
-      setBossName('葦名之影・無名劍聖');
-      setBossTitle('ASHINA SHADOW');
+      setBossName('霜嶺之影・無名劍客');
+      setBossTitle('FROSTRIDGE SHADOW');
     }
 
     if (engineRef.current) {
@@ -144,7 +144,7 @@ export const SekiroGame: React.FC = () => {
         engine.handleGuard();
       } else if (e.code === 'Space') {
         e.preventDefault();
-        engine.handleMikiri();
+        engine.handleStomp();
       } else if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') {
         engine.handleDash(-1);
       } else if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight') {
@@ -196,10 +196,10 @@ export const SekiroGame: React.FC = () => {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xl sm:text-2xl font-black text-[#e83e20] drop-shadow-[0_0_10px_#ff2600] font-['Cinzel',serif]">
-              SEKIRO
+              FROSTRIDGE
             </span>
             <span className="text-xs sm:text-sm tracking-widest text-[#d6c4ae] font-bold">
-              隻狼：葦名月下死鬥
+              霜嶺：月下劍鬥
             </span>
           </div>
 
@@ -236,7 +236,7 @@ export const SekiroGame: React.FC = () => {
                   : 'text-[#9c8976] hover:text-[#d6c4ae]'
               }`}
             >
-              苦難鐘鬼
+              困難試煉
             </button>
           </div>
         </div>
@@ -302,7 +302,7 @@ export const SekiroGame: React.FC = () => {
               onAttack={() => engineRef.current?.handleAttack()}
               onGuardStart={() => engineRef.current?.handleGuard()}
               onGuardEnd={() => engineRef.current?.handleReleaseGuard()}
-              onMikiri={() => engineRef.current?.handleMikiri()}
+              onStomp={() => engineRef.current?.handleStomp()}
               onDashLeft={() => engineRef.current?.handleDash(-1)}
               onDashRight={() => engineRef.current?.handleDash(1)}
               onHeal={() => engineRef.current?.handleHeal()}
@@ -317,10 +317,10 @@ export const SekiroGame: React.FC = () => {
             >
               <div className="relative mb-6">
                 <h1 className="text-4xl sm:text-6xl font-black tracking-[0.25em] text-[#f2e6d2] drop-shadow-[0_0_25px_rgba(255,60,0,0.7)]">
-                  隻 狼：暗影決鬥
+                  霜 嶺：月下劍鬥
                 </h1>
                 <p className="text-xs sm:text-sm tracking-[0.4em] text-[#d69251] font-serif mt-2">
-                  SEKIRO : SHADOWS DIE TWICE - ASHINA DUEL
+                  FROSTRIDGE : MOONLIT DUEL
                 </p>
               </div>
 
@@ -333,11 +333,11 @@ export const SekiroGame: React.FC = () => {
                 </p>
                 <p className="flex items-center justify-center gap-2">
                   <Sparkles className="w-4 h-4 text-red-500" />
-                  「危」字突刺：按下空白鍵（Space）發動識破（踏刀）壓制
+                  「險」字突刺：按下空白鍵（Space）發動踏刃反制壓制
                 </p>
                 <p className="flex items-center justify-center gap-2">
                   <Swords className="w-4 h-4 text-rose-500" />
-                  體幹崩潰：直擊失衡殺點發動「忍殺」處決
+                  體幹崩潰：直擊失衡殺點發動「斬殺」處決
                 </p>
               </div>
 
@@ -375,7 +375,7 @@ export const SekiroGame: React.FC = () => {
           <kbd className="px-2 py-0.5 bg-[#211714] border border-[#593d2c] rounded text-[#ebd8bf] font-bold">
             J
           </kbd>
-          <span>/ 左鍵 斬擊・忍殺</span>
+          <span>/ 左鍵 斬擊・斬殺</span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -389,7 +389,7 @@ export const SekiroGame: React.FC = () => {
           <kbd className="px-2 py-0.5 bg-[#211714] border border-[#593d2c] rounded text-[#ebd8bf] font-bold">
             空白鍵 Space
           </kbd>
-          <span>識破踏刀 (Mikiri)</span>
+          <span>踏刃反制 (Stomp)</span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -403,7 +403,7 @@ export const SekiroGame: React.FC = () => {
           <kbd className="px-2 py-0.5 bg-[#211714] border border-[#593d2c] rounded text-[#ebd8bf] font-bold">
             E
           </kbd>
-          <span>傷藥葫蘆飲用</span>
+          <span>藥酒壺飲用</span>
         </div>
       </footer>
     </div>

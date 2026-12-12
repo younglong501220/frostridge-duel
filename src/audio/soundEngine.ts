@@ -1,5 +1,5 @@
 /**
- * Web Audio API procedural sound engine for Sekiro mini game.
+ * Web Audio API procedural sound engine for Frostridge Duel.
  * Generates all sword clashes, deflections, blocks, perilous warnings, and deathblows dynamically.
  */
 export class SoundEngine {
@@ -155,7 +155,7 @@ export class SoundEngine {
     osc.stop(now + 0.22);
   }
 
-  // 「危」字警告音 - 空靈尖銳的日式危險預警音
+  // 「險」字警告音 - 空靈尖銳的日式危險預警音
   playPerilous() {
     if (!this.ctx || this.isMuted) return;
     this.init();
@@ -188,8 +188,8 @@ export class SoundEngine {
     osc2.stop(now + 0.48);
   }
 
-  // 識破踩刀 (Mikiri Counter) - 沉重踏刀、刀刃被壓制進地面的強大金屬撞擊重音
-  playMikiri() {
+  // 踏刃反制 (Stomp Counter) - 沉重踏刀、刀刃被壓制進地面的強大金屬撞擊重音
+  playStomp() {
     if (!this.ctx || this.isMuted) return;
     this.init();
     const now = this.ctx.currentTime;
@@ -224,7 +224,7 @@ export class SoundEngine {
     metalOsc.stop(now + 0.35);
   }
 
-  // 忍殺處決 - 震撼的日本戰鼓衝擊與貫穿血肉之音
+  // 斬殺處決 - 震撼的日本戰鼓衝擊與貫穿血肉之音
   playDeathblow() {
     if (!this.ctx || this.isMuted) return;
     this.init();
@@ -283,7 +283,7 @@ export class SoundEngine {
     osc.stop(now + 0.55);
   }
 
-  // 傷藥葫蘆飲用
+  // 藥酒壺飲用
   playHeal() {
     if (!this.ctx || this.isMuted) return;
     this.init();

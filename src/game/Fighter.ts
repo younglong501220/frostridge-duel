@@ -117,7 +117,7 @@ export class Fighter {
 
   guard() {
     if (this.state === 'idle' || this.state === 'deflect') {
-      // Sekiro deflect timing: 8 frames initial window.
+      // Deflect timing: 8 frames initial window.
       // Deflect spam penalty: if tapped repeatedly in <20 frames, deflect window narrows
       this.consecutiveGuardTaps++;
       this.guardTapDecay = 24;
@@ -197,7 +197,7 @@ export class Fighter {
       sound.playBlock();
       let chipDamage = 0;
       if (isCharmless && !this.isBoss) {
-        // Kuro's Charm absent: chip damage through standard block
+        // Chip damage through standard block
         chipDamage = Math.floor(damage * 0.25);
         this.hp = Math.max(0, this.hp - chipDamage);
       }

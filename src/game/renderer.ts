@@ -86,7 +86,7 @@ export class GameRenderer {
       grad.addColorStop(0.8, '#170b0c');
       grad.addColorStop(1, '#080404');
     } else {
-      // Classic Ashina midnight moonlight
+      // Midnight moonlight
       grad.addColorStop(0, '#0c0e17');
       grad.addColorStop(0.4, '#1b1419');
       grad.addColorStop(0.75, '#1e1112');
@@ -215,7 +215,7 @@ export class GameRenderer {
       // Dashing forward or backward
       ctx.fillRect(-18, -35, 14, 35);
       ctx.fillRect(4, -30, 14, 30);
-    } else if (f.state === 'mikiri') {
+    } else if (f.state === 'stomp') {
       // Stomping pose (one leg pinned hard to ground)
       ctx.fillRect(-14, -40, 14, 40);
       ctx.fillRect(8, -25, 16, 25);
@@ -232,21 +232,23 @@ export class GameRenderer {
     ctx.fillStyle = f.isBoss ? '#c4974f' : '#8c261e';
     ctx.fillRect(-17, -42, 34, 6);
 
-    // Wolf's orange shinobi scarf or Boss's battle cloak
+    // Player's long teal scarf and iron gauntlet, or the boss's battle sash
     if (!f.isBoss) {
-      // Scarf fluttering behind Wolf
       const scarfWind = Math.sin(this.windTime * 3) * 6;
-      ctx.fillStyle = '#cf6b2b';
+      ctx.fillStyle = '#2f8f8a';
       ctx.beginPath();
-      ctx.moveTo(-dir * 10, -70);
-      ctx.quadraticCurveTo(-dir * 28 + scarfWind, -65, -dir * 38 + scarfWind, -55);
-      ctx.lineTo(-dir * 30, -50);
+      ctx.moveTo(-dir * 8, -72);
+      ctx.quadraticCurveTo(-dir * 30 + scarfWind, -70, -dir * 46 + scarfWind, -60);
+      ctx.lineTo(-dir * 44 + scarfWind, -54);
+      ctx.quadraticCurveTo(-dir * 26, -60, -dir * 6, -64);
       ctx.closePath();
       ctx.fill();
 
-      // Shinobi prosthetic arm (left arm)
-      ctx.fillStyle = '#5c483d';
-      ctx.fillRect(dir * 8, -68, 6, 24);
+      // Iron gauntlet on the forearm
+      ctx.fillStyle = '#6b7280';
+      ctx.fillRect(dir * 9, -58, 7, 12);
+      ctx.fillStyle = '#9ca3af';
+      ctx.fillRect(dir * 9, -58, 7, 3);
     } else if (f.isBoss && isPhase2) {
       // Boss battle sash
       ctx.fillStyle = '#8a1f1f';
@@ -283,18 +285,25 @@ export class GameRenderer {
         ctx.stroke();
       }
     } else {
-      // Wolf's spiky tied shinobi hair
-      ctx.fillStyle = '#1c1615';
+      // Grey hood with a pointed peak, face visible underneath
+      ctx.fillStyle = '#4b5563';
       ctx.beginPath();
-      ctx.arc(0, -82, 11, Math.PI, Math.PI * 2);
-      ctx.lineTo(-dir * 14, -86);
+      ctx.moveTo(-13, -76);
+      ctx.quadraticCurveTo(-14, -94, dir * 4, -98);
+      ctx.quadraticCurveTo(14, -92, 13, -76);
+      ctx.lineTo(9, -78);
+      ctx.quadraticCurveTo(0, -90, -9, -78);
+      ctx.closePath();
       ctx.fill();
+      // Small falcon-feather pin
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fillRect(-dir * 10, -92, 3, 8);
     }
 
     // 4. Weapons & Stance Positional Rendering
     this.drawKatana(ctx, f, dir, isPhase2);
 
-    // 5. Stunned / Posture Break Indicator (Red Shinobi Deathblow Dot)
+    // 5. Stunned / Posture Break Indicator (red finisher dot)
     if (f.state === 'stunned') {
       const pulse = 1 + Math.sin(this.windTime * 12) * 0.25;
       ctx.fillStyle = '#ff1100';
@@ -401,7 +410,7 @@ export class GameRenderer {
       ctx.arc(dir * 85, -48, 4, 0, Math.PI * 2);
       ctx.fill();
 
-    } else if (f.state === 'mikiri') {
+    } else if (f.state === 'stomp') {
       // Player is stepping on top of enemy's blade!
       ctx.strokeStyle = '#ffe680';
       ctx.shadowColor = '#ff8800';

@@ -1,6 +1,6 @@
 {
-  "name": "隻狼：葦名月下死鬥 (Sekiro Duel)",
-  "description": "瀏覽器重現《隻狼》核心戰鬥系統：完美彈刀（Deflect）、軀幹值體幹崩潰、危字突刺識破（Mikiri Counter）、雙階段忍殺處決與純程式碼合成打鐵音效。",
+  "name": "霜嶺：月下劍鬥 (Frostridge Duel)",
+  "description": "原創月下劍鬥動作遊戲《霜嶺：月下劍鬥》：完美彈刀、架勢值、「險」字突刺踏刃反制、二階段劍客魔王與斬殺處決。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

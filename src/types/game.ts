@@ -7,7 +7,7 @@ export type FighterActionState =
   | 'thrust'
   | 'sweep'
   | 'stunned'
-  | 'mikiri'
+  | 'stomp'
   | 'heal'
   | 'deathblow'
   | 'dead';
@@ -54,7 +54,7 @@ export interface BattleStats {
   blocks: number;
   hitsDealt: number;
   hitsTaken: number;
-  mikiriCount: number;
+  stompCount: number;
   deathblows: number;
   maxDeflectStreak: number;
   currentDeflectStreak: number;

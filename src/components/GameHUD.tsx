@@ -21,7 +21,7 @@ interface GameHUDProps {
   onAttack: () => void;
   onGuardStart: () => void;
   onGuardEnd: () => void;
-  onMikiri: () => void;
+  onStomp: () => void;
   onDashLeft: () => void;
   onDashRight: () => void;
   onHeal: () => void;
@@ -46,7 +46,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   onAttack,
   onGuardStart,
   onGuardEnd,
-  onMikiri,
+  onStomp,
   onDashLeft,
   onDashRight,
   onHeal,
@@ -105,22 +105,22 @@ export const GameHUD: React.FC<GameHUDProps> = ({
         </div>
       </div>
 
-      {/* Center "危" (Perilous) Attack Warning Kanji */}
+      {/* Center "險" (perilous) attack warning kanji */}
       {perilousActive && (
         <div className="absolute top-[32%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none animate-bounce">
           <div className="relative flex items-center justify-center">
             <span className="text-7xl sm:text-8xl font-black text-[#d00000] drop-shadow-[0_0_25px_#ff0000] scale-125 transition-transform duration-150 select-none">
-              危
+              險
             </span>
             <div className="absolute w-28 h-28 rounded-full border border-red-600/40 animate-ping" />
           </div>
           <p className="text-center text-xs tracking-widest text-[#ff8080] font-bold mt-1 bg-black/60 px-2 py-0.5 rounded">
-            按下【空白鍵 / 識破】踏刀
+            按下【空白鍵】踏刃反制
           </p>
         </div>
       )}
 
-      {/* Cinematic Kanji Overlay ("忍殺", "拜淚", "死") */}
+      {/* Cinematic kanji overlay */}
       {cinematic.type && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/45 pointer-events-none">
           <div className="text-center animate-pulse">
@@ -173,7 +173,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           {/* Gourd Bottle & Status */}
           <div className="flex items-center justify-between text-xs text-[#c9b79c] pt-1">
             <div className="flex items-center gap-2">
-              <span className="text-[#e28236] font-bold">隻狼 (狼)</span>
+              <span className="text-[#e28236] font-bold">灰隼 (隼)</span>
               {mode === 'charmless' && (
                 <span className="bg-red-950/80 text-red-300 border border-red-800 px-1 py-0.2 rounded text-[10px]">
                   苦難模式
@@ -224,26 +224,26 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 ? 'bg-[#152e24]/90 active:bg-[#1f4738] border-[#2bb384] text-[#86efac]'
                 : 'bg-[#1b1a19]/50 border-gray-700 text-gray-600 opacity-60 cursor-not-allowed'
             }`}
-            title="傷藥葫蘆 (E)"
+            title="藥酒壺 (E)"
           >
             <Heart className="w-4 h-4" />
             <span className="text-[10px] font-bold">藥 ({gourdsLeft})</span>
           </button>
 
-          {/* Mikiri Counter Button */}
+          {/* Stomp Counter Button */}
           <button
             type="button"
-            onClick={onMikiri}
+            onClick={onStomp}
             className={`h-12 px-3 sm:px-4 rounded-lg border font-bold flex items-center gap-1.5 shadow-md active:scale-95 transition-all ${
               perilousActive
                 ? 'bg-red-700 hover:bg-red-600 border-red-400 text-white animate-pulse shadow-[0_0_15px_#ff0000]'
                 : 'bg-[#291a18]/90 active:bg-[#402420] border-[#8c4632] text-[#ffbfb0]'
             }`}
-            title="識破突刺 (空白鍵 Space)"
+            title="踏刃突刺 (空白鍵 Space)"
           >
             <Shield className="w-4 h-4" />
             <div className="flex flex-col items-start text-left">
-              <span className="text-xs sm:text-sm leading-tight">識破踏刀</span>
+              <span className="text-xs sm:text-sm leading-tight">踏刃反制</span>
               <span className="text-[9px] opacity-75">Space</span>
             </div>
           </button>
@@ -274,12 +274,12 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                 ? 'bg-gradient-to-r from-red-700 to-red-600 border-2 border-red-300 text-white animate-bounce shadow-[0_0_20px_#ff0000]'
                 : 'bg-gradient-to-r from-[#942718] to-[#ab301e] hover:from-[#ab301e] hover:to-[#bd3a28] border border-[#e07560] text-[#fff3eb]'
             }`}
-            title={isStunned ? '處決忍殺 (J / 左鍵)' : '斬擊 (J / 左鍵)'}
+            title={isStunned ? '斬殺處決 (J / 左鍵)' : '斬擊 (J / 左鍵)'}
           >
             <Swords className="w-5 h-5 text-amber-200" />
             <div className="flex flex-col items-start text-left">
               <span className="text-sm sm:text-base leading-tight">
-                {isStunned ? '忍 殺' : '斬 擊'}
+                {isStunned ? '斬 殺' : '斬 擊'}
               </span>
               <span className="text-[9px] opacity-80">J / 左鍵</span>
             </div>
